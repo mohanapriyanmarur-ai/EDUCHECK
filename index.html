@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Study Platform</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="logo"><span class="logo-icon">📚</span><span class="logo-text">Smart<strong>Study</strong></span></div>
+      <nav class="main-nav" id="mainNav">
+        <button class="nav-btn active" data-section="home">🏠 Home</button>
+        <button class="nav-btn" data-section="materials">📖 Materials</button>
+        <button class="nav-btn" data-section="workspace">✍️ Workspace</button>
+        <button class="nav-btn" data-section="quiz">🎯 Quiz</button>
+      </nav>
+      <button class="hamburger" id="hamburger">☰</button>
+    </div>
+  </header>
+  <main class="main-content">
+    <!-- HOME -->
+    <section id="home" class="section active">
+      <div class="hero">
+        <div class="hero-text">
+          <div class="hero-badge">🎓 For School & College Students</div>
+          <h1 class="hero-title">Study Smarter,<br /><em>Score Higher</em></h1>
+          <p class="hero-subtitle">Your all-in-one platform for notes, AI answer checking, and instant quizzes across Biology, Physics, Chemistry & Maths.</p>
+          <div class="hero-actions">
+            <button class="btn-primary" onclick="navigate('materials')">📖 Browse Materials</button>
+            <button class="btn-outline" onclick="navigate('quiz')">🎯 Take a Quiz</button>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="orbit-card" style="--delay:0s">🧬 Biology</div>
+          <div class="orbit-card" style="--delay:0.5s">⚛️ Physics</div>
+          <div class="orbit-card" style="--delay:1s">🧪 Chemistry</div>
+          <div class="orbit-card" style="--delay:1.5s">📐 Maths</div>
+        </div>
+      </div>
+      <div class="stats-bar">
+        <div class="stat-item"><span class="stat-num" id="statTopics">—</span><span class="stat-label">Study Topics</span></div>
+        <div class="stat-item"><span class="stat-num">60+</span><span class="stat-label">Quiz Questions</span></div>
+        <div class="stat-item"><span class="stat-num">4</span><span class="stat-label">Subjects</span></div>
+        <div class="stat-item"><span class="stat-num">AI</span><span class="stat-label">Answer Checker</span></div>
+      </div>
+      <div class="section-header"><h2>Explore Subjects</h2><p>Click a subject to start learning</p></div>
+      <div class="subjects-grid" id="homeSubjectsGrid"><div class="skeleton-card"></div><div class="skeleton-card"></div><div class="skeleton-card"></div><div class="skeleton-card"></div></div>
+    </section>
+    <!-- MATERIALS -->
+    <section id="materials" class="section">
+      <div class="page-header">
+        <button class="back-btn" id="materialsBack" style="display:none" onclick="showSubjectList()">← Back to Subjects</button>
+        <h2 id="materialsTitle">Study Materials</h2>
+        <p id="materialsSubtitle">Choose a subject to explore notes and topics</p>
+      </div>
+      <div id="subjectListView"><div class="subjects-grid" id="subjectGrid"><div class="skeleton-card"></div><div class="skeleton-card"></div><div class="skeleton-card"></div><div class="skeleton-card"></div></div></div>
+      <div id="topicsListView" style="display:none"><div class="topics-grid" id="topicsGrid"></div></div>
+      <div id="topicContentView" style="display:none">
+        <div class="content-card">
+          <div class="content-meta" id="contentMeta"></div>
+          <div class="content-body markdown-body" id="contentBody"></div>
+          <div class="content-actions">
+            <button class="btn-outline" onclick="showTopicsList()">← Back to Topics</button>
+            <button class="btn-primary" onclick="openWorkspaceWithTopic()">✍️ Practice This Topic</button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- WORKSPACE -->
+    <section id="workspace" class="section">
+      <div class="page-header"><h2>Answer Writing Workspace</h2><p>Write your answer and get instant AI-powered feedback</p></div>
+      <div class="workspace-layout">
+        <div class="workspace-editor">
+          <div class="form-group">
+            <label class="form-label">Select a Question</label>
+            <select class="form-select" id="questionSelect">
+              <option value="">— Choose a question —</option>
+              <option value="What is photosynthesis?">What is photosynthesis?</option>
+              <option value="Explain Newton's second law of motion.">Explain Newton's second law of motion.</option>
+              <option value="What is an ionic bond?">What is an ionic bond?</option>
+              <option value="Explain the quadratic formula.">Explain the quadratic formula.</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" id="selectedQuestion">Write Your Answer:</label>
+            <textarea id="answerTextarea" class="answer-textarea" placeholder="Type your answer here... Include key terms, definitions, examples, and formulas." rows="10"></textarea>
+            <div class="textarea-meta"><span id="wordCount">0 words</span><span>Recommended: 100–300 words</span></div>
+          </div>
+          <div class="workspace-actions">
+            <button class="btn-outline" onclick="clearWorkspace()">🗑️ Clear</button>
+            <button class="btn-primary" id="submitAnswerBtn" onclick="submitAnswer()">🔍 Check My Answer</button>
+          </div>
+        </div>
+        <div class="feedback-panel" id="feedbackPanel">
+          <div class="feedback-placeholder" id="feedbackPlaceholder">
+            <div class="placeholder-icon">🤖</div>
+            <p>Submit your answer to receive detailed AI feedback</p>
+            <ul><li>✅ Correct keywords highlighted</li><li>📊 Score out of 100</li><li>📝 Missing concepts identified</li><li>📖 Model answer provided</li></ul>
+          </div>
+          <div id="feedbackResult" style="display:none"></div>
+        </div>
+      </div>
+    </section>
+    <!-- QUIZ -->
+    <section id="quiz" class="section">
+      <div id="quizSetup">
+        <div class="page-header"><h2>Quick Quiz Mode</h2><p>Test your knowledge with randomly generated MCQs</p></div>
+        <div class="quiz-setup-card">
+          <div class="setup-row">
+            <div class="form-group">
+              <label class="form-label">📚 Select Subject</label>
+              <div class="subject-selector" id="quizSubjectSelector">
+                <button class="subject-chip active" data-subject="biology">🧬 Biology</button>
+                <button class="subject-chip" data-subject="physics">⚛️ Physics</button>
+                <button class="subject-chip" data-subject="chemistry">🧪 Chemistry</button>
+                <button class="subject-chip" data-subject="mathematics">📐 Maths</button>
+              </div>
+            </div>
+          </div>
+          <div class="setup-row">
+            <div class="form-group">
+              <label class="form-label">🔢 Number of Questions</label>
+              <div class="count-selector">
+                <button class="count-chip active" data-count="5">5</button>
+                <button class="count-chip" data-count="10">10</button>
+                <button class="count-chip" data-count="15">15</button>
+                <button class="count-chip" data-count="20">20</button>
+              </div>
+            </div>
+          </div>
+          <div class="setup-row">
+            <div class="form-group">
+              <label class="form-label">⏱️ Timer (optional)</label>
+              <div class="timer-selector">
+                <button class="timer-chip active" data-timer="0">No Timer</button>
+                <button class="timer-chip" data-timer="30">30 sec/Q</button>
+                <button class="timer-chip" data-timer="60">1 min/Q</button>
+                <button class="timer-chip" data-timer="120">2 min/Q</button>
+              </div>
+            </div>
+          </div>
+          <button class="btn-primary btn-full" onclick="startQuiz()">🚀 Start Quiz</button>
+        </div>
+      </div>
+      <div id="quizActive" style="display:none">
+        <div class="quiz-header">
+          <div class="quiz-progress">
+            <span id="quizProgressText">Question 1 of 5</span>
+            <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+          </div>
+          <div class="quiz-timer" id="quizTimerDisplay" style="display:none"><span id="timerCountdown">00:30</span></div>
+        </div>
+        <div class="question-card" id="questionCard">
+          <div class="question-number" id="questionNumber">Q1</div>
+          <div class="question-text" id="questionText"></div>
+          <div class="options-grid" id="optionsGrid"></div>
+        </div>
+        <div class="quiz-nav">
+          <button class="btn-outline" onclick="prevQuestion()" id="prevBtn" disabled>← Previous</button>
+          <button class="btn-primary" onclick="nextQuestion()" id="nextBtn">Next →</button>
+          <button class="btn-success" onclick="submitQuiz()" id="submitQuizBtn" style="display:none">Submit Quiz ✓</button>
+        </div>
+      </div>
+      <div id="quizResults" style="display:none">
+        <div class="results-header">
+          <div class="score-circle" id="scoreCircle"><span class="score-pct" id="scorePct">—</span><span class="score-label">Score</span></div>
+          <div class="results-meta">
+            <div class="grade-badge" id="gradeBadge">—</div>
+            <h2 id="resultsTitle">Quiz Complete!</h2>
+            <p id="resultsMessage"></p>
+            <div class="results-stats">
+              <span class="r-stat">✅ <strong id="correctCount">0</strong> Correct</span>
+              <span class="r-stat">❌ <strong id="wrongCount">0</strong> Wrong</span>
+              <span class="r-stat">📊 <strong id="totalCount">0</strong> Total</span>
+            </div>
+          </div>
+        </div>
+        <div class="results-actions">
+          <button class="btn-outline" onclick="retakeQuiz()">🔁 Retake Quiz</button>
+          <button class="btn-primary" onclick="navigate('quiz')">🔀 New Quiz</button>
+        </div>
+        <div class="review-section"><h3>📋 Answer Review</h3><div id="reviewList"></div></div>
+      </div>
+    </section>
+  </main>
+  <div class="loading-overlay" id="loadingOverlay"><div class="loader"></div><p id="loadingText">Loading...</p></div>
+  <div class="toast" id="toast"></div>
+  <script src="script.js"></script>
+</body>
+</html>
